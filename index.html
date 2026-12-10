@@ -331,53 +331,26 @@
         color: var(--accent);
       }
 
-      /* ---------- architecture chain ---------- */
+      /* ---------- architecture diagram ---------- */
 
-      .chain {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 10px;
+      .arch {
         margin: 32px 0 0;
-        padding: 0;
-        list-style: none;
-        counter-reset: step;
       }
 
-      .chain li {
-        position: relative;
+      .arch-frame {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 16px 14px;
-        font-size: 13.5px;
-        color: var(--ink-soft);
-        min-height: 86px;
+        border-radius: var(--radius);
+        padding: 18px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
-      .chain li::before {
-        counter-increment: step;
-        content: counter(step, decimal-leading-zero);
+      .arch-frame img {
         display: block;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        color: #b9bcc2;
-        margin-bottom: 6px;
-      }
-
-      .chain strong {
-        display: block;
-        font-size: 14px;
-        color: var(--ink);
-        font-weight: 650;
-      }
-
-      .chain span {
-        display: block;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 12.5px;
-        line-height: 1.5;
+        width: 100%;
+        min-width: 560px;
+        height: auto;
       }
 
       .note {
@@ -465,10 +438,6 @@
         .grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-
-        .chain {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
       }
 
       @media (max-width: 620px) {
@@ -480,9 +449,12 @@
           display: none;
         }
 
-        .grid,
-        .chain {
+        .grid {
           grid-template-columns: minmax(0, 1fr);
+        }
+
+        .arch-frame {
+          padding: 12px;
         }
 
         section {
@@ -533,9 +505,6 @@
         <div class="cta-row">
           <a class="btn btn-primary" href="./demo/#/app/ai/workbench"
             >打开在线交互演示 <span aria-hidden="true">→</span></a
-          >
-          <a class="btn btn-ghost" href="https://github.com/helsome/AiNativeCrm" target="_blank" rel="noopener"
-            >查看源码仓库</a
           >
         </div>
         <ul class="meta-row">
@@ -631,21 +600,28 @@
 
       <section id="architecture" class="wrap">
         <div class="section-head">
-          <h2>它是怎么跑起来的</h2>
+          <h2>系统设计架构</h2>
           <p>
-            自然语言任务与 CRM 对象是入口，执行过程是一串可回放的事件；CRM 数据库保存业务事实，Run
-            与事件保存执行状态。
+            四层：交互与渠道 → 受控 Agent Harness → 可信数据与记忆面 → 可观测与三层评测闭环。
+            数据库是权威真源，记忆与摘要不覆盖 SQL。
           </p>
         </div>
 
-        <ol class="chain">
-          <li><strong>任务 + 对象</strong><span>自然语言目标与客户、商机</span></li>
-          <li><strong>上下文</strong><span>CRM · Wiki · Memory · Skills · 历史 Run</span></li>
-          <li><strong>Agent Loop</strong><span>Pi Agent Core 驱动循环</span></li>
-          <li><strong>Harness</strong><span>权限 · 范围 · 策略 · 预算 · 审批 · 恢复</span></li>
-          <li><strong>工具端口</strong><span>业务操作经统一端口落地</span></li>
-          <li><strong>Observation</strong><span>状态变化 + 事件 + Trace + Eval</span></li>
-        </ol>
+        <figure class="arch">
+          <div class="arch-frame">
+            <img
+              src="assets/architecture.svg"
+              width="880"
+              height="492"
+              alt="Pi Native CRM 系统设计架构图：01 交互与渠道层（会话收件箱、Agent 工作台、销售漏斗与跟进编排）；02 受控 Agent Harness 与编排核心（业务本体论语义层、持久化队列与租约、并行只读交叉核验、动作分级审批闸门）；03 可信数据与记忆面（PostgreSQL + RLS、Mem0 + Outbox、WeKnora/LLM Wiki）；04 可观测与三层评测回归闭环（Langfuse 追踪、确定性断言、LLM-as-a-Judge、Golden Case 回归）"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption>
+            系统设计架构图 · 取自项目演示站的「架构导览」，在那里点图中的模块可以看每块的设计边界说明
+          </figcaption>
+        </figure>
 
         <p class="note">
           CRM 产品层通过自有接口调用运行内核，Pi 的类型封装在适配层；模型凭据与服务凭据只存在服务端，不写入运行事件。
@@ -695,9 +671,8 @@
       <div class="wrap">
         <span>Pi Native CRM · Agent 原生 CRM 工作台</span>
         <span>
-          源码与版权：
-          <a href="https://github.com/helsome/AiNativeCrm" target="_blank" rel="noopener">helsome/AiNativeCrm</a>
-          （MIT）· 本页仅作演示入口
+          源码：<a href="https://github.com/Rudeus-GllT" target="_blank" rel="noopener">Rudeus-GllT</a>
+          · 本页仅作演示入口
         </span>
       </div>
     </footer>
