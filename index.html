@@ -353,6 +353,22 @@
         height: auto;
       }
 
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 16px;
+      }
+
+      .gallery .shot {
+        margin: 24px 0 0;
+      }
+
+      @media (max-width: 900px) {
+        .gallery {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
       .note {
         margin: 14px 0 0;
         font-size: 13px;
@@ -489,43 +505,43 @@
           <a href="#demo">演示内容</a>
           <a href="#architecture">架构</a>
           <a href="#about">关于演示</a>
-          <a href="./demo/#/app/ai/workbench">打开演示 ↗</a>
+          <a href="./app/#/app/inbox">打开演示 ↗</a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="hero wrap" style="padding-bottom: 0">
-        <span class="eyebrow">Agent 原生工作台 · MIT 开源</span>
+        <span class="eyebrow">Agent 原生 CRM · 可点开的交互演示</span>
         <h1>以真实 CRM 为状态空间的 Agent 工作台</h1>
         <p class="lede">
           让 Agent 读取客户与商机、消费知识和记忆、调用工具推进业务；让人看清它做了什么、依据什么，以及 CRM
           发生了哪些变化。CRM 保存业务事实，Agent 驱动行动，Harness 管理执行边界。
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="./demo/#/app/ai/workbench"
-            >打开在线交互演示 <span aria-hidden="true">→</span></a
+          <a class="btn btn-primary" href="./app/#/app/inbox"
+            >打开在线演示 <span aria-hidden="true">→</span></a
           >
         </div>
         <ul class="meta-row">
-          <li><span class="dot" aria-hidden="true"></span>纯前端演示，无需登录</li>
+          <li><span class="dot" aria-hidden="true"></span>15 个业务模块，可随便点</li>
           <li><span class="dot" aria-hidden="true"></span>全部为虚构数据</li>
-          <li><span class="dot" aria-hidden="true"></span>覆盖 62 条界面路由</li>
-          <li><span class="dot" aria-hidden="true"></span>含真实模型录制回放</li>
+          <li><span class="dot" aria-hidden="true"></span>无需登录，无真实外发</li>
+          <li><span class="dot" aria-hidden="true"></span>操作只存在本地浏览器</li>
         </ul>
 
         <figure class="shot">
           <div class="shot-frame">
             <img
-              src="assets/workbench-preview.jpg"
+              src="assets/inbox.jpg"
               width="1440"
-              height="810"
-              alt="Agent-CRM 工作台界面：左侧 Agent 列表与场景，中间执行时间线（上下文/决策/工具/观察/状态），右侧 CRM 状态、待确认动作与预算"
+              height="900"
+              alt="会话收件箱界面：左侧会话列表带 AI 草稿与需人工接管标记，中间是与客户的 WhatsApp 对话线程，右侧是客户详情、商机状态与客户记忆闭环"
               loading="eager"
               decoding="async"
             />
           </div>
-          <figcaption>Agent-CRM 工作台：内置 Agent、执行时间线、CRM 状态与策略、待确认动作与预算（项目设计稿）</figcaption>
+          <figcaption>会话收件箱：多渠道会话归一到一条线程，AI 分类并起草，需人工接管时自动静默 AI；右侧是客户 360 与记忆闭环</figcaption>
         </figure>
       </section>
 
@@ -533,68 +549,83 @@
         <div class="section-head">
           <h2>演示里能玩到什么</h2>
           <p>
-            在线演示是项目内置的独立静态站点：它不启动 Next.js、数据库、worker 或任何模型，界面与交互逻辑都是真实的，
-            数据是合成的。下面这些能力在演示里都能点开看。
+            这里不是几张截图，是一整套可以点的工作台：会话收件箱、客户与线索、销售漏斗、跟进任务、
+            Agent 工作台、本体论与评测、记忆闭环都在。全部虚构数据，操作只存在本地浏览器，没有真实外发。
           </p>
         </div>
 
-        <figure class="shot">
-          <div class="shot-frame">
-            <img
-              src="assets/demo-workbench.jpg"
-              width="1440"
-              height="1000"
-              alt="在线演示打开后的第一屏：Agent 对话、CRM 情报员、目标商机、三个快速场景，以及底部「真实模型录制」入口"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption>在线演示的第一屏：选一个内置 Agent 与场景就能开始，右侧可进入「真实模型录制」只读回放</figcaption>
-        </figure>
-
         <div class="grid">
           <article class="card">
+            <span class="tag">Inbox</span>
+            <h3>会话收件箱与 AI 草稿</h3>
+            <p>
+              全渠道会话归到一处，AI 按意图分类并起草；一旦客户说「要真人」，AI 自动静默交给人工，外发前走审批护栏。
+            </p>
+          </article>
+          <article class="card">
+            <span class="tag">Customer 360</span>
+            <h3>客户与线索</h3>
+            <p>
+              联系人抽屉把触达渠道、关联商机与金额、漏斗阶段、意向状态、停滞时长、待确认记忆放在同一屏。
+            </p>
+          </article>
+          <article class="card">
             <span class="tag">Workbench</span>
-            <h3>同一条执行时间线</h3>
+            <h3>Agent-CRM 工作台</h3>
             <p>
-              上下文 → 决策 → 工具调用 → Observation → 状态变化，逐条展开；模型绑定、Token 用量、工具次数、预算与终止原因都可查。
+              选内置诊断场景或直接下自然语言任务；每次运行都经过本体论口径校验 → 记忆读取 → 持久化 Trace → 提案，受控行动需审批。
             </p>
           </article>
           <article class="card">
-            <span class="tag">Harness</span>
-            <h3>受控执行边界</h3>
+            <span class="tag">Memory</span>
+            <h3>客户记忆闭环</h3>
             <p>
-              工具按读取、可逆写入、外部动作、不可逆动作分级；外部动作停在人工确认，批准后的结果回填到后续执行。
+              AI 提取的偏好与约束先进「待确认」，人工确认后才生效，并立刻阻塞违规外发（例如「仅工作日 14:00 后电话」）。
             </p>
           </article>
           <article class="card">
-            <span class="tag">Multi-Agent</span>
-            <h3>主管 Agent 组织调查</h3>
+            <span class="tag">Ontology</span>
+            <h3>本体论与评测</h3>
             <p>
-              只读专职 Agent 并行调查，父子 Run 各自保存上下文与结果，父 Run 统一管理业务写入和预算；商机 Mission 保存跨运行进度。
+              业务本体论先校验指标口径，再放 Agent 去查；评测基准按维度打分，口径不对或证据不足就拦下来。
             </p>
           </article>
           <article class="card">
-            <span class="tag">Knowledge</span>
-            <h3>知识与记忆带证据</h3>
+            <span class="tag">Pipeline</span>
+            <h3>漏斗 · 雷达 · 跟进</h3>
             <p>
-              本地 RAG 与 Wiki 检索返回来源、页面版本与引用；记忆候选由负责人在报告或联系人页确认、改写或驳回。
+              销售漏斗推进阶段，停滞风险雷达标出 76 小时没动静的商机，跟进任务自动排期，指标分析看转化。
             </p>
           </article>
-          <article class="card">
-            <span class="tag">Eval</span>
-            <h3>评测与 Trace</h3>
-            <p>
-              围绕任务结果、证据、工具可靠性、策略遵守与记忆覆盖打分；错误主张会被判负，缺材料时拒绝给出分数。
-            </p>
-          </article>
-          <article class="card">
-            <span class="tag">Lab</span>
-            <h3>能力实验室</h3>
-            <p>
-              完整链路可单步执行、在人工决策处停下、刷新后从检查点继续；含故意失败的写入与幂等重试，以及真实模型录制回放。
-            </p>
-          </article>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot">
+            <div class="shot-frame">
+              <img
+                src="assets/workbench.jpg"
+                width="1440"
+                height="900"
+                alt="Agent-CRM 工作台：内置诊断场景、受控行动与只读调查两种模式、本体论查询与客户记忆闭环，右侧是 Mission 方向与外发护栏"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>Agent-CRM 工作台：诊断场景、受控行动需审批 / 只读调查、Mission 外发护栏</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot-frame">
+              <img
+                src="assets/contacts.jpg"
+                width="1440"
+                height="900"
+                alt="客户与线索列表：8 位联系人的企业、触达渠道、关联商机与金额，以及意向、停滞时长、待确认记忆等 CRM 与 AI 状态"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>客户与线索：渠道、关联商机、意向与停滞时长一屏看完，点开是客户 360° 抽屉</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -652,16 +683,23 @@
         <div class="callout">
           <h3>边界与事实</h3>
           <ul>
-            <li><strong>这是静态演示构建</strong>，不启动 Next.js、Supabase、worker 或任何模型；没有后端可被调用。</li>
             <li>
-              <strong>数据全部虚构</strong>：客户、价格、日期、审批与任务均为合成数据；页面不发起新的模型或第三方请求。
+              <strong>整套演示是纯静态前端</strong>：不启动 Next.js、Supabase、worker 或任何模型，没有后端可被调用；
+              界面上那条提示写得很直白——「纯净态交互演示 · 虚构业务数据与受控 AI 模拟，所有操作仅保存在本地浏览器，无真实外发」。
             </li>
             <li>
-              <strong>“真实模型录制”是只读回放</strong>：展示历史输入输出、工具调用、记忆与评测，
-              <em>不证明</em> Mem0、WeKnora、Langfuse 已连通。
+              <strong>数据全部虚构</strong>：客户、企业、金额、日程、审批与记忆条目都是合成数据，不来自任何真实客户。
             </li>
-            <li><strong>实验室进度只存在浏览器</strong> <code>localStorage</code>，刷新或清理即丢失，不是服务端持久化。</li>
-            <li><strong>真实产品</strong>是自托管的 Next.js + Supabase 应用，数据库隔离、审批、审计、预算等能力在真实仓库与服务端实现。</li>
+            <li>
+              <strong>没有真实外发</strong>：外发审批护栏默认开启，所有对客动作停在提案阶段；点「重置数据」即可回到初始状态。
+            </li>
+            <li>
+              <strong>架构图取自演示站的「架构导览」</strong>（本站保存为矢量图），原站里点图中的模块能看到每块的设计边界说明。
+            </li>
+            <li>
+              <strong>真实产品</strong>是自托管的 Next.js + Supabase 应用：Postgres 行级安全做租户隔离、审批与审计落在服务端，
+              记忆与知识走 Mem0 / WeKnora，Trace 与评测投递 Langfuse。演示能点到的行为，都能在源码里找到对应的实现。
+            </li>
           </ul>
         </div>
       </section>
